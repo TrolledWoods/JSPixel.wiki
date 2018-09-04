@@ -1,1 +1,1 @@
-hi
+This is a sidebar 🐰 
