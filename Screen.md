@@ -22,10 +22,11 @@ let draw_to_texture = new Canvas(texture);
 
 # Drawing with a Screen
 ## <a name="clear">Clear</a>
+### Description
 Clears the entire Screen with the specified color
 
-### Paramaters
-* `color` | The color that the [Screen](Screen) is going to be cleared as
+### Parameters
+* `color` The color that the [Screen](Screen) is going to be cleared as
 
 ### Example
 ```js
@@ -37,17 +38,79 @@ screen.Clear(RGB(255, 0, 0));
 ```
 
 ## <a name="draw_graphic">DrawGraphic</a>
+### Description
 Draws a texture or an animation on the screen
+
+### Parameters
+* `graphic` The texture or the animation to draw
+* `x` How far from the left side of the screen the graphic should be drawn
+* `y` How far from the top of the screen the graphic should be drawn
+* \*`width` How wide the drawn graphic should be. Defaults to the width of the texture.               `Optional`
+* \*`height` How high the drawn graphic should be. Defaults to the height of the texture.             `Optional`
+
+### Example
 ```js
-screen.DrawGraphic(graphic, x, y, width*, height*);
+// Make a screen
+let screen = new Screen(document.getElementById('canvas'));
+
+// Load a texture
+LoadTexture('potato.png')
+   .then(texture => {
+       // Draw the texture
+       screen.DrawGraphic(texture, 40, 40);
+   }
 ```
-\* optional argument
+```js
+// Make a screen
+let screen = new Screen(document.getElementById('canvas'));
+
+// Prepare a variable that will hold the animation
+let animation;
+
+// Load some textures to put in an animation
+LoadTextures(['potato1.png', 'potato2.png', 'potato3.png'])
+    .then(textures => {
+        // Make an animation
+        animation = new Animation(textures, 3);
+
+        // Start the loop that will run every frame, drawing the animation
+        frame();
+});
+
+function frame() {
+    // Make sure that the frame function runs every frame
+    window.requestAnimationFrame(frame);
+
+    // Clear the screen
+    screen.Clear("white");
+
+    // Draw the animation
+    screen.DrawGraphic(animation, 0, 0);
+}
+```
 
 ## <a name="draw_texture">DrawTexture</a>
-A more performant version of [`DrawGraphic`](#draw_graphic) that only supports textures
-and where width and height aren't optional
+### Description
+A more performant version of [`DrawGraphic`](#draw_graphic) that only supports textures and where width and height aren't optional
+
+### Parameters
+* `texture` The texture that will be drawn
+* `x` How far from the left side of the screen the graphic should be drawn
+* `y` How far from the top of the screen the graphic should be drawn
+* `width` How wide the drawn graphic should be
+* `height` How high the drawn graphic should be
+
+### Example
 ```js
-screen.DrawTexture(texture, x, y, width, height);
+// Make a screen
+let screen = new Screen(document.getElementById('canvas'));
+
+// Load a texture
+LoadTexture('potato.png')
+  .then(texture => {
+     // Draw the texture
+     screen.DrawGraphic(texture, 40, 40, texture.width, texture.height);
+  }
 ```
 
 ## <a name="draw_animation">DrawAnimation</a>
