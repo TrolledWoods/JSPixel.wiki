@@ -23,12 +23,17 @@ let draw_to_texture = new Canvas(texture);
 # Drawing with a Screen
 ## <a name="clear">Clear</a>
 Clears the entire Screen with the specified color
+
+### Paramaters
+* `color` | The color that the [Screen](Screen) is going to be cleared as
+
+### Example
 ```js
 // Make a new screen that draws on a canvas(Where to get that canvas is your job to figure out)
 let screen = new Screen(canvas);
 
 // Clears the screen with a red color
-screen.Clear(255, 0, 0);
+screen.Clear(RGB(255, 0, 0));
 ```
 
 ## <a name="draw_graphic">DrawGraphic</a>
