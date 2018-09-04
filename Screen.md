@@ -30,11 +30,11 @@ Clears the entire Screen with the specified color
 
 ### Example
 ```js
-// Make a new screen that draws on a canvas(Where to get that canvas is your job to figure out)
-let screen = new Screen(canvas);
+// Create a screen from a canvas element
+let screen = new Screen(document.getElementById('canvas'));
 
 // Clears the screen with a red color
-screen.Clear(RGB(255, 0, 0));
+screen.Clear("red");
 ```
 
 ## <a name="draw_graphic">DrawGraphic</a>
@@ -48,43 +48,37 @@ Draws a texture or an animation on the screen
 * \*`width` How wide the drawn graphic should be. Defaults to the width of the texture.               `Optional`
 * \*`height` How high the drawn graphic should be. Defaults to the height of the texture.             `Optional`
 
-### Example
+### Examples
 ```js
-// Make a screen
+// Create a screen from a canvas element
 let screen = new Screen(document.getElementById('canvas'));
 
-// Load a texture
+// Load and draw the texture
 LoadTexture('potato.png')
    .then(texture => {
-       // Draw the texture
        screen.DrawGraphic(texture, 40, 40);
    }
 ```
 ```js
-// Make a screen
+// Create a screen from a canvas element
 let screen = new Screen(document.getElementById('canvas'));
-
-// Prepare a variable that will hold the animation
 let animation;
 
-// Load some textures to put in an animation
+// Create an animation
 LoadTextures(['potato1.png', 'potato2.png', 'potato3.png'])
     .then(textures => {
-        // Make an animation
         animation = new Animation(textures, 3);
 
-        // Start the loop that will run every frame, drawing the animation
+        // Kickstart the main loop
         frame();
 });
 
+// Main loop
 function frame() {
-    // Make sure that the frame function runs every frame
     window.requestAnimationFrame(frame);
 
-    // Clear the screen
+    // Draw graphics to the screen
     screen.Clear("white");
-
-    // Draw the animation
     screen.DrawGraphic(animation, 0, 0);
 }
 ```
@@ -95,41 +89,93 @@ A more performant version of [`DrawGraphic`](#draw_graphic) that only supports t
 
 ### Parameters
 * `texture` The texture that will be drawn
-* `x` How far from the left side of the screen the graphic should be drawn
-* `y` How far from the top of the screen the graphic should be drawn
-* `width` How wide the drawn graphic should be
-* `height` How high the drawn graphic should be
+* `x` How far from the left side of the screen the graphic will be drawn
+* `y` How far from the top of the screen the graphic will be drawn
+* `width` How wide the drawn graphic will be
+* `height` How tall the drawn graphic will be
 
 ### Example
 ```js
-// Make a screen
+// Create a screen from a canvas element
 let screen = new Screen(document.getElementById('canvas'));
 
-// Load a texture
+// Load and draw the texture
 LoadTexture('potato.png')
-  .then(texture => {
-     // Draw the texture
-     screen.DrawGraphic(texture, 40, 40, texture.width, texture.height);
-  }
+   .then(texture => {
+       screen.DrawTexture(texture, 40, 40, texture.width, texture.height);
+   }
 ```
 
 ## <a name="draw_animation">DrawAnimation</a>
-A more performant version of [`DrawGraphic`](#draw_graphic) that only supports animations
-and where width and height aren't optional
+### Description
+A more performant version of [`DrawGraphic`](#draw_graphic) that only supports animations and where width and height aren't optional
+
+### Parameters
+* `texture` The texture that will be drawn
+* `x` How far from the left side of the screen the animation will be drawn
+* `y` How far from the top of the screen the animation will be drawn
+* `width` How wide the animation will be
+* `height` How tall the animation will be
+
+### Example
 ```js
-screen.DrawAnimation(animation, x, y, width, height);
+// Create a screen from a canvas element
+let screen = new Screen(document.getElementById('canvas'));
+let animation;
+
+// Create an animation
+LoadTextures(['potato1.png', 'potato2.png', 'potato3.png'])
+    .then(textures => {
+        animation = new Animation(textures, 3);
+
+        // Kickstart the main loop
+        frame();
+});
+
+// Main loop
+function frame() {
+    window.requestAnimationFrame(frame);
+
+    // Draw graphics to the screen
+    screen.Clear("white");
+    screen.DrawGraphic(animation, 0, 0);
+}
 ```
 
 ## <a name="fill_rect">FillRect</a>
-Fills a rectangle at the specified location, with the specified width and height and with the specified color.
+### Description
+Fills a rectangle with a certain color
+
+### Parameters
+* `x` How far from the left side of the screen the rectangle will be drawn
+* `y` How far from the top of the screen the rectangle will be drawn
+* `width` How wide the rectangle will be
+* `height` How tall the rectangle will be
+* `color` What color the rectangle will be
+
+### Example
 ```js
-screen.FillRect(x, y, width, height, color);
+// Create a screen from a canvas element
+let screen = new Screen(document.getElementById('canvas'));
+
+// Draw a blue rectangle
+screen.DrawRect(10, 10, 50, 50, "blue");
 ```
 
 ## <a name="fill_circle">FillCircle</a>
-Fills a rectangle at the specified location, with the specified radius and with the specified color.
+### Parameters
+* `x` How far from the left side of the screen the circle will be drawn
+* `y` How far from the top of the screen the circle will be drawn
+* `radius` What radius the circle will have
+* `color` What color the circle will be
+
+### Example
 ```js
-screen.FillCircle(x, y, r, color);
+// Create a screen from a canvas element
+let screen = new Screen(document.getElementById('canvas'));
+
+// Draw a cyan circle
+screen.DrawRect(50, 50, 30, "cyan");
 ```
 
 ## <a name="draw_line">DrawLine</a>
@@ -139,19 +185,75 @@ screen.DrawLine(x1, y1, x2, y2, color);
 ```
 
 ## <a name="set_target">SetTarget</a>
+### Description
 Sets the rendering target for the screen. The rendering target can be either an html `canvas` or a [`Texture`](Texture)
+
+### Parameters
+* `target` The target that the [`Screen`](Screen) is going to draw on
+
+### Examples
 ```js
-screen.SetTarget(target);
+// Create a screen without a canvas to draw on
+let screen = new Screen(null);
+
+// Set the target now
+screen.SetTarget(document.getElementById("canvas"));
+
+// Draw some stuff to make sure that the screen draws to the canvas now
+screen.DrawRect(0, 0, 40, 40, "blue");
+screen.DrawRect(50, 20, 10, 60, "red");
 ```
 
 ## <a name="set_target_texture">SetTargetTexture</a>
-A more performant version of [`SetTarget`](#set_target) that only allows a [`Texture`](Texture) as a target.
+### Description
+A more performant version of [`SetTarget`](#set_target) that only accepts a texture
+
+### Parameters
+* `texture` The texture that the screen will draw on
+
+### Examples
 ```js
-screen.SetTargetTexture(target);
+// Load a texture
+LoadTexture('potato.png')
+   .then(texture => {
+       // Make a screen that draws on a canvas
+       let canvas = document.getElementById('canvas');
+       let screen = new Screen(canvas);
+
+       // Draw some stuff on the texture 
+       canvas.SetTargetTexture(texture);
+       canvas.DrawRect(0, 0, 20, 20, "black");
+
+       // Draw the texture on the canvas to make sure that 
+       // we drew a black rectangle on the texture
+       canvas.SetTargetCanvas(canvas);
+       canvas.DrawGraphic(texture, 0, 0);
+   });
 ```
 
 ## <a name="set_target_canvas">SetTargetCanvas</a>
-A more performant version of [`SetTarget`](#set_target) that only allows a `canvas` as a target.
+### Description
+A more performant version of [`SetTarget`](#set_target) that only accepts a canvas
+
+### Parameters
+* `canvas` The canvas that the screen will draw on
+
+### Examples
 ```js
-screen.SetTargetCanvas(target);
+// Load a texture
+LoadTexture('potato.png')
+   .then(texture => {
+       // Make a screen that draws on a canvas
+       let canvas = document.getElementById('canvas');
+       let screen = new Screen(canvas);
+
+       // Draw some stuff on the texture 
+       canvas.SetTargetTexture(texture);
+       canvas.DrawRect(0, 0, 20, 20, "black");
+
+       // Draw the texture on the canvas to make sure that 
+       // we drew a black rectangle on the texture
+       canvas.SetTargetCanvas(canvas);
+       canvas.DrawGraphic(texture, 0, 0);
+   });
 ```
