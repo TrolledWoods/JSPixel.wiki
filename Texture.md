@@ -90,3 +90,51 @@ LoadTextures({ "potato": "potato.png", "fish": "fish.png", "food": "foods.png" }
         screen.DrawGraphic(textures["food"], 60, 40);
 });
 ```
+
+# Methods
+## Summary
+* [`GetArea(x, y, width, height)`](#get_area) Returns a new [`Texture`](Texture) that is an area of this [`Texture`](Texture)
+* [`GetAreas(positions, width, height)`](#get_areas) Returns an array of textures that are sections of this [`Texture`](Texture)
+* [`SplitIntoGrid(off_x, off_y, tile_off_x, tile_off_y, tile_width, tile_height, *grid_width, *grid_height)`](#split_into_grid) Returns an array of textures that are sections of this [`Texture`](Texture). The sections are ordered in a grid
+
+## <a name="get_area">GetArea</a>
+### Description
+Returns a new [`Texture`](Texture) that is an area of the current texture.
+
+### Parameters
+* `x` The x coordinate of the area
+* `y` The y coordinate of the area
+* `width` The width of the area
+* `height` The height of the area
+* `return` A [`Texture`](Texture) that is an area of this [`Texture`](Texture)
+
+### Example
+
+## <a name="get_areas">GetAreas</a>
+### Description
+Returns an array of textures that area all part of this [`Texture`](Texture)
+
+### Parameters
+* `positions` An array that has two elements for each area, one for x and one for y. `[x0, y0, x1, y1, x2, y2]`
+* `width` The width of each area
+* `height` The height of each area
+* `returns` An array of textures that are areas of this [`Texture`](Texture)
+
+### Example
+
+## <a name="split_into_grid">SplitIntoGrid</a>
+### Description
+Returns an array of textures that are part of this area, ordered in a grid
+
+### Parameters
+off_x, off_y, tile_off_x, tile_off_y, tile_width, tile_height
+* `off_x` The x coordinate of the grids upper left corner
+* `off_y` The y coordinate of the grids upper left corner
+* `tile_off_x` The horizontal distance between each tile
+* `tile_off_y` The vertical distance between each tile
+* `tile_width` The width of each tile
+* `tile_height` The height of each tile
+* \*`grid_width` The width of the grid. As big as possible if not specified \*Optional\*
+* \*`grid_height` The height of the grid. As big as possible if not specified \*Optional\*
+
+### Examples
