@@ -72,7 +72,7 @@ screen.DrawTileMap(map, 0, 0, screen.width, screen.height, 1, 1, screen.width / 
 * [`Move(x, y, width, height, new_x, new_y)`](#move) Moves an area of the tilemap to another area
 * [`Fill(tile, x, y, width, height)`](#fill) Fills an area of the tilemap with the specified tile
 
-## <a name="set_tile>SetTile</a>
+## <a name="set_tile">SetTile</a>
 ### Description
 Sets a tile at the specified location to the specified value
 
@@ -95,7 +95,7 @@ screen.DrawTileMap(map, 0, 0, screen.width, screen.height, 1, 1, screen.width / 
     });
 ```
 
-## <a name="get_tile>GetTile</a>
+## <a name="get_tile">GetTile</a>
 ### Description
 Returns a tile at the specified location
 
@@ -119,7 +119,7 @@ Runs a function on each tile in the tilemap
 ### Parameters
 * `func` The function that is going to run over the entire tilemap.
   * Parameters in `func`
-  * `get_rel_tile(x, y)` A function that returns the tile at `x + this.x` and `y + this.y`(Coordinates relative to this tile)
+  * `get_rel_tile(x, y)` A function that returns the tile at `x + this.x` and `y + this.y`(Coordinates relative to this tile). This can return null, so make sure that your code handles null.
   * `set_rel_tile(tile, x, y)` A function that sets the tile at `x + this.x` and `y + this.y`(Coordinates relative to this tile) to the parameter tile
 
 ### Examples
