@@ -7,8 +7,6 @@ A screen is what allows PixelJS to draw on a canvas. It does a lot of things, an
 * [`Constructors`](#constructors) Different ways to create a screen
 * [`Methods`](#methods) Different ways of using the screen
 
-[test](Texture)
-
 # <a name="constructors">Constructors</a>
 ## Header
 * [`FromID`](#FromID) Creates a screen from the id of a html canvas
@@ -141,7 +139,7 @@ Draws a texture, an animation or an animation controller on the screen
 * `y`:`number´ The y position of the graphic
 * `width`:`number`* The width of the graphic, defaults to its own width
 * `height`:`number`* The height of the graphic, defaults to its own height
-* `graphic`:`Texture`:`Animation`:`AnimationController` The graphic that is going to be drawn on the screen
+* `graphic`:[`Texture`](Texture):[`Animation`](Animation):[`AnimationController`](AnimationController) The graphic that is going to be drawn on the screen
 
 ### Examples
 ```js
@@ -149,6 +147,58 @@ window.onload = function() {
    let screen = Screen.FromID({ id: 'my-html-canvas' }); // Create a screen from a canvas
    screen.Clear({ color: "black" });
    
-   screen.DrawRect({ x: 5, y: 5, width: 20, height: 20, color: "green" });
+   Texture.LoadTexture({ file: "ImgMeLike.png" })
+       .then(texture => {
+           screen.DrawGraphic({ x: 5, y: 5, width: 30, height: 30, graphic: texture });
+       });
+}
+```
+## <a name="DrawTexture">DrawTexture</a>
+### Introduction
+Draws a texture, an animation or an animation controller on the screen
+
+### Parameters
+* `x`:`number` The x position of the graphic
+* `y`:`number´ The y position of the graphic
+* `width`:`number`* The width of the graphic, defaults to its own width
+* `height`:`number`* The height of the graphic, defaults to its own height
+* `texture`:[`Texture`](Texture) The texture that is going to be drawn on the screen
+
+### Examples
+```js
+window.onload = function() {
+   let screen = Screen.FromID({ id: 'my-html-canvas' }); // Create a screen from a canvas
+   screen.Clear({ color: "black" });
+   
+   Texture.LoadTexture({ file: "ImgMeLike.png" })
+       .then(texture => {
+           screen.DrawTexture({ x: 5, y: 5, width: 30, height: 30, texture: texture });
+       });
+}
+```
+## <a name="DrawAnimation">DrawAnimation</a>
+### Introduction
+Draws a texture, an animation or an animation controller on the screen
+
+### Parameters
+* `x`:`number` The x position of the graphic
+* `y`:`number´ The y position of the graphic
+* `width`:`number`* The width of the graphic, defaults to its own width
+* `height`:`number`* The height of the graphic, defaults to its own height
+* `animation`:[`Animation`](Animation) The animation that is going to be drawn on the screen
+
+### Examples
+```js
+window.onload = function() {
+   let screen = Screen.FromID({ id: 'my-html-canvas' }); // Create a screen from a canvas
+   screen.Clear({ color: "black" });
+   
+   Texture.LoadTexture({ file: "animaton.png" })
+       .then(texture => {
+           let animation = Animation.FromTextureAtlas({
+           texture: texture, frame_size: { x: 126, y: 126 }
+           });
+           screen.DrawAnimation({ x: 5, y: 5, width: 30, height: 30, texture: texture });
+       });
 }
 ```
