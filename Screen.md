@@ -7,6 +7,8 @@ A screen is what allows PixelJS to draw on a canvas. It does a lot of things, an
 * [`Constructors`](#constructors) Different ways to create a screen
 * [`Methods`](#methods) Different ways of using the screen
 
+[test](Texture)
+
 # <a name="constructors">Constructors</a>
 ## Header
 * [`FromID`](#FromID) Creates a screen from the id of a html canvas
